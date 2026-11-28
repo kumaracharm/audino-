@@ -14,13 +14,8 @@ import {
   Priority, 
   ShowcaseAct,
   UserSession,
-  DailyCheckin,
-  DoctorShiftSession,
-  DoctorShiftFeedback
+  DailyCheckin
 } from "@/types";
-import { clinicalBuzzer } from "@/lib/audio-buzzer";
-import { Stethoscope } from "lucide-react";
-import { DoctorShiftModal } from "@/components/clinical/DoctorShiftModal";
 
 import { Sidebar, NavPage } from "@/components/layout/Sidebar";
 import { TopNav } from "@/components/layout/TopNav";
@@ -40,6 +35,7 @@ import { SystemPerformanceView } from "@/components/performance/SystemPerformanc
 // RBAC Login and Dedicated Patient Portal Components
 import { LoginView, DEMO_USERS } from "@/components/auth/LoginView";
 import { PatientPortalView } from "@/components/patient/PatientPortalView";
+import { ArchitectureNav } from "@/components/layout/ArchitectureNav";
 
 const INITIAL_SECURITY_LOG: SecurityEvent[] = [
   {
@@ -129,7 +125,7 @@ const INITIAL_CHECKINS: DailyCheckin[] = [
   {
     id: "CHK-1001",
     patientId: "HG-001",
-    timestamp: new Date(Date.now() - 3600000 * 3).toISOString(),
+    timestamp: "2026-11-28T07:00:00.000Z",
     timeFormatted: "08:30 AM",
     date: "Today",
     feeling: "good",
@@ -145,7 +141,7 @@ const INITIAL_CHECKINS: DailyCheckin[] = [
   {
     id: "CHK-1002",
     patientId: "HG-003",
-    timestamp: new Date(Date.now() - 3600000 * 2).toISOString(),
+    timestamp: "2026-11-28T08:00:00.000Z",
     timeFormatted: "09:15 AM",
     date: "Today",
     feeling: "unwell",
@@ -182,40 +178,6 @@ export default function HealthGuardDashboard() {
   const [currentShowcaseAct, setCurrentShowcaseAct] = useState<number>(0);
   const [fhirOutage, setFhirOutage] = useState<boolean>(false);
   const [notification, setNotification] = useState<string | null>(null);
-  const [p0LockedPatientIds, setP0LockedPatientIds] = useState<string[]>(['HG-001']);
-  const [isBuzzerMuted, setIsBuzzerMuted] = useState<boolean>(false);
-  const [buzzCount, setBuzzCount] = useState<number>(0);
-  const [isBuzzActive, setIsBuzzActive] = useState<boolean>(false);
-  const [isShiftModalOpen, setIsShiftModalOpen] = useState<boolean>(false);
-  const [currentShift, setCurrentShift] = useState<DoctorShiftSession>({
-    id: 'SHIFT-20261113-01',
-    doctorName: 'Dr. Arthur Chen, MD',
-    doctorId: 'dr_chen',
-    shiftType: 'Morning Shift (08:00 - 16:00)',
-    startTime: '08:00 AM UTC+5:30',
-    status: 'active',
-    reviewedPatientIds: ['HG-002', 'HG-003'],
-    feedbackList: [
-      {
-        id: 'FB-001',
-        patientId: 'HG-002',
-        timestamp: '09:15 AM',
-        doctorName: 'Dr. Arthur Chen, MD',
-        clinicalImpression: 'Stable recovery under home oxygen protocol. SpO2 maintained 90-92% (COPD target).',
-        actionPlan: 'Continue current bronchodilator regimen.',
-        prescriptionsOrOrders: 'Tiotropium 18mcg daily',
-        handoverDirective: 'Monitor morning check-in adherence.',
-        urgencyResolved: true,
-      }
-    ],
-  });
-
-  useEffect(() => {
-    clinicalBuzzer.onBuzzUpdate((count, active) => {
-      setBuzzCount(count);
-      setIsBuzzActive(active);
-    });
-  }, []);
 
   const isMounted = useSyncExternalStore(
     () => () => {},
@@ -277,27 +239,6 @@ export default function HealthGuardDashboard() {
         if (data.status === 'streaming' && data.patients && isMounted) {
           setPatients((prev) => {
             return prev.map((p) => {
-              // If patient is in locked P0 critical deterioration, maintain acute fluctuating vitals
-              if (p0LockedPatientIds.includes(p.id)) {
-                const jitterHR = Math.round(132 + ((Math.sin(Date.now() / 2000) * 4)));
-                const jitterRR = Math.round(27 + ((Math.cos(Date.now() / 3000) * 2)));
-                const jitterSpO2 = Math.round(Math.min(91, Math.max(87, 89 + (Math.sin(Date.now() / 4000) * 1.5))));
-                const p0Reading: VitalReading = {
-                  timestamp: new Date().toISOString(),
-                  heartRate: jitterHR,
-                  respiratoryRate: jitterRR,
-                  spo2: jitterSpO2,
-                  temperature: 38.6,
-                };
-                return {
-                  ...p,
-                  priority: 'P0',
-                  currentVitals: p0Reading,
-                  lastObservation: p0Reading.timestamp,
-                  vitalHistory: [...p.vitalHistory.slice(1), p0Reading],
-                };
-              }
-
               // Match by HG-00X or P00X
               const pid = Object.keys(data.patients).find(
                 (k) => data.patients[k].display_id === p.id || k === p.id
@@ -341,7 +282,29 @@ export default function HealthGuardDashboard() {
           });
         }
       } catch {
-        // Safe silent catch on transient network polling
+        // Safe real-time fallback ticker if server fetch is delayed
+        if (isMounted) {
+          setPatients((prev) => {
+            return prev.map((p, idx) => {
+              const phase = (Date.now() / 1000) * 0.8 + idx * 1.5;
+              const hrVar = Math.sin(phase) * 1.5;
+              const rrVar = Math.cos(phase * 0.4) * 0.5;
+              const newReading: VitalReading = {
+                timestamp: new Date().toISOString(),
+                heartRate: Math.round(p.currentVitals.heartRate + (Math.random() > 0.5 ? 1 : -1) * (Math.abs(hrVar) > 0.8 ? 1 : 0)),
+                respiratoryRate: Math.round(p.currentVitals.respiratoryRate + (Math.random() > 0.6 ? (rrVar > 0 ? 1 : -1) : 0)),
+                spo2: p.currentVitals.spo2,
+                temperature: p.currentVitals.temperature,
+              };
+              return {
+                ...p,
+                currentVitals: newReading,
+                lastObservation: newReading.timestamp,
+                vitalHistory: [...p.vitalHistory.slice(1), newReading],
+              };
+            });
+          });
+        }
       }
     };
 
@@ -398,29 +361,18 @@ export default function HealthGuardDashboard() {
     showNotification(`Normal observation registered for ${selectedPatient.id}. Recovery status stable.`);
   };
 
-  // Sound toggle for clinical alert buzzer
-  const handleToggleBuzzerMute = () => {
-    const muted = clinicalBuzzer.toggleMute();
-    setIsBuzzerMuted(muted);
-    showNotification(muted ? "Alert buzzer muted." : "Alert buzzer active.");
-  };
-
-  // Manual Trigger: Simulate Deterioration / Urgent Scenario (Inject P0)
+  // Manual Trigger: Simulate Deterioration / Urgent Scenario
   const handleSimulateUrgentEvent = (patientIdOverride?: string) => {
-    const targetId = patientIdOverride || selectedPatient.id || 'HG-001';
-    
-    // Add to P0 locked list so continuous poll keeps this patient in critical decompensation
-    setP0LockedPatientIds((prev) => Array.from(new Set([...prev, targetId])));
-
+    const targetId = patientIdOverride || selectedPatient.id;
     setPatients((prev) =>
       prev.map((p) => {
         if (p.id === targetId) {
           const urgentReading: VitalReading = {
             timestamp: new Date().toISOString(),
             heartRate: 136,
-            respiratoryRate: 28,
-            spo2: 89,
-            temperature: 38.6,
+            respiratoryRate: 27,
+            spo2: 90,
+            temperature: 38.5,
           };
           return {
             ...p,
@@ -433,83 +385,12 @@ export default function HealthGuardDashboard() {
         return p;
       })
     );
-
     setActivityEvents((prev) => [
       generateActivityEvent("alert", targetId),
       ...prev.slice(0, 19),
     ]);
-
-    // Fire audible hospital telemetry alarm buzzer (repeats continuously until attention is provided)!
-    clinicalBuzzer.triggerContinuousAlarmUntilAttended();
-
     showNotification(
-      `🚨 P0 CRITICAL INJECTED: Patient ${targetId} deteriorated (HR 136, RR 28, SpO₂ 89%, Temp 38.6°C). Alarm repeating until clinical attention is provided!`
-    );
-  };
-
-  const handleOpenDoctorShiftForAttention = (patientId?: string) => {
-    if (patientId) {
-      setSelectedPatientId(patientId);
-    }
-    clinicalBuzzer.provideAttention();
-    setIsBuzzActive(false);
-    setIsShiftModalOpen(true);
-  };
-
-  const handleDoctorSubmitFeedback = (feedbackData: Omit<DoctorShiftFeedback, 'id' | 'timestamp'>) => {
-    const newFeedback: DoctorShiftFeedback = {
-      id: `FB-${Date.now().toString().slice(-4)}`,
-      timestamp: new Date().toLocaleTimeString(),
-      ...feedbackData,
-    };
-
-    setCurrentShift((prev) => ({
-      ...prev,
-      reviewedPatientIds: Array.from(new Set([...prev.reviewedPatientIds, feedbackData.patientId])),
-      feedbackList: [newFeedback, ...prev.feedbackList],
-    }));
-
-    // If this was a P0 locked patient and urgency was resolved, release lock and de-escalate vitals
-    if (feedbackData.urgencyResolved && p0LockedPatientIds.includes(feedbackData.patientId)) {
-      setP0LockedPatientIds((prev) => prev.filter((id) => id !== feedbackData.patientId));
-      setPatients((prev) =>
-        prev.map((p) => {
-          if (p.id === feedbackData.patientId) {
-            const resolvedReading: VitalReading = {
-              timestamp: new Date().toISOString(),
-              heartRate: 88,
-              respiratoryRate: 18,
-              spo2: 95,
-              temperature: 37.1,
-            };
-            return {
-              ...p,
-              priority: 'P1',
-              currentVitals: resolvedReading,
-              lastObservation: resolvedReading.timestamp,
-              vitalHistory: [...p.vitalHistory.slice(1), resolvedReading],
-            };
-          }
-          return p;
-        })
-      );
-    }
-
-    // Append clinical note activity
-    setActivityEvents((prev) => [
-      {
-        id: `EVT-${Date.now().toString().slice(-4)}`,
-        timestamp: new Date().toISOString(),
-        type: 'assessment',
-        message: `Dr. Arthur Chen submitted shift feedback for ${feedbackData.patientId}: "${feedbackData.clinicalImpression.slice(0, 60)}..."`,
-        patientId: feedbackData.patientId,
-        isDemo: true,
-      },
-      ...prev.slice(0, 19),
-    ]);
-
-    showNotification(
-      `Physician Feedback Recorded for ${feedbackData.patientId}. Patient marked as Clinician Attended.`
+      `CRITICAL ALERT: Patient ${targetId} deteriorated (HR 136, RR 27, SpO₂ 90%). P0 Urgent zero-queue dispatch active!`
     );
   };
 
@@ -617,7 +498,8 @@ export default function HealthGuardDashboard() {
   // 1. IF NO USER LOGGED IN: Render Login Screen with Role Selection
   if (!currentUser) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F7F8F3]">
+      <div className="min-h-screen flex flex-col">
+        <ArchitectureNav />
         <div className="flex-1">
           <LoginView onLogin={(session) => setCurrentUser(session)} />
         </div>
@@ -629,7 +511,8 @@ export default function HealthGuardDashboard() {
   if (currentUser.role === 'patient') {
     const patientRecord = patients.find((p) => p.id === (currentUser.patientId || 'HG-001')) || patients[0];
     return (
-      <div className="min-h-screen flex flex-col bg-[#F7F8F3]">
+      <div className="min-h-screen flex flex-col">
+        <ArchitectureNav />
         <div className="flex-1">
           <PatientPortalView
             user={currentUser}
@@ -648,24 +531,19 @@ export default function HealthGuardDashboard() {
 
   // 3. CLINICIAN ROLES (PHEON, Nurse, Doctor, Senior Doctor): Render Scoped Clinical Command Center
   return (
-    <div className="relative flex flex-col h-screen overflow-hidden bg-[#F4F6F2] text-[#193B32]">
-      {/* Ambient Spatial Lighting Orbs (Creates depth and visible frosted glass blur behind cards) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-[#16866A]/10 to-[#3AA99B]/08 blur-[120px]" />
-        <div className="absolute top-[30%] -right-[15%] w-[55vw] h-[55vw] rounded-full bg-gradient-to-bl from-[#83AD8B]/12 to-[#16866A]/05 blur-[130px]" />
-        <div className="absolute -bottom-[20%] left-[20%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-[#3AA99B]/10 to-[#A99ACB]/08 blur-[140px]" />
-        <div className="absolute inset-0 opacity-[0.035] bg-[radial-gradient(#193B32_1px,transparent_1px)] [background-size:24px_24px]" />
-      </div>
+    <div className="flex flex-col h-screen overflow-hidden bg-[#F7F8F3] text-[#193B32]">
+      {/* GLOBAL ARCHITECTURE SWITCHER TOPBAR */}
+      <ArchitectureNav />
 
       {/* Toast Notification Banner */}
       {notification && (
-        <div className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl shadow-xl backdrop-blur-xl bg-[#193B32]/95 text-white text-xs border border-white/20 animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-12 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg bg-[#193B32] text-white text-xs border-l-4 border-[#3AA99B] animate-in fade-in slide-in-from-top-2">
           <span className="w-2 h-2 rounded-full bg-[#3AA99B] animate-ping" />
           <span>{notification}</span>
         </div>
       )}
 
-      <div className="relative z-10 flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden">
         {/* FIXED LEFT SIDEBAR (Filtered by Role Permissions) */}
         <Sidebar
           currentPage={currentPage}
@@ -689,43 +567,7 @@ export default function HealthGuardDashboard() {
             onNavigateToShowcase={() => setCurrentPage("showcase")}
             currentUser={currentUser}
             onLogout={() => setCurrentUser(null)}
-            onInjectP0={() => handleSimulateUrgentEvent(selectedPatientId)}
-            isMuted={isBuzzerMuted}
-            onToggleMute={handleToggleBuzzerMute}
-            currentShift={currentShift}
-            onOpenShiftModal={() => setIsShiftModalOpen(true)}
           />
-
-          {/* CRITICAL ALERT BUZZER LIVE BANNER (CONTINUOUS ALARM UNTIL ATTENTION PROVIDED) */}
-          {isBuzzActive && (
-            <div className="bg-[#E45D58] text-white px-6 py-2.5 flex items-center justify-between text-xs font-bold shadow-md sticky top-16 z-30">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-white shrink-0 animate-ping" />
-                <span>
-                  🚨 CRITICAL TELEMETRY ALERT: Priority P0 Decompensation Active · Alarm Repeating (Pulse #{buzzCount}, every 5s until clinical attention is provided)
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => handleOpenDoctorShiftForAttention(p0LockedPatientIds[0] || selectedPatientId)}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-[#E45D58] hover:bg-[#F7F8F3] rounded-lg font-bold text-xs transition-colors cursor-pointer shadow-xs active:scale-98"
-                >
-                  <Stethoscope className="w-3.5 h-3.5" />
-                  <span>Provide Clinical Attention</span>
-                </button>
-                <button
-                  onClick={() => {
-                    clinicalBuzzer.provideAttention();
-                    setIsBuzzActive(false);
-                  }}
-                  className="px-2.5 py-1.5 bg-red-700/60 hover:bg-red-700 text-white rounded-lg font-semibold text-xs transition-colors cursor-pointer"
-                  title="Silence audible buzzer"
-                >
-                  Mute Tone
-                </button>
-              </div>
-            </div>
-          )}
 
           {/* SCROLLABLE PAGE BODY */}
           <main className="flex-1 overflow-y-auto p-6">
@@ -773,7 +615,6 @@ export default function HealthGuardDashboard() {
                   onSimulateAbnormalObservation={handleSimulateUrgentEvent}
                   isMounted={isMounted}
                   checkins={checkins}
-                  onOpenDoctorShiftModal={(pId) => handleOpenDoctorShiftForAttention(pId)}
                 />
               )}
 
@@ -841,7 +682,6 @@ export default function HealthGuardDashboard() {
         onSimulateNewObservation={handleSimulateNormalReading}
         onSimulateDeterioration={handleSimulateUrgentEvent}
         isMounted={isMounted}
-        onOpenDoctorFeedback={(pId) => handleOpenDoctorShiftForAttention(pId)}
       />
 
       {/* DEMO CONTROLS MODAL */}
@@ -869,22 +709,6 @@ export default function HealthGuardDashboard() {
         }}
         fhirOutage={fhirOutage}
         onResetDemo={handleResetDemo}
-      />
-
-      {/* DOCTOR SHIFT SESSION & CLINICAL FEEDBACK MODAL */}
-      <DoctorShiftModal
-        isOpen={isShiftModalOpen}
-        onClose={() => setIsShiftModalOpen(false)}
-        currentUser={currentUser}
-        currentShift={currentShift}
-        patients={patients}
-        activePatientId={selectedPatientId}
-        onProvideFeedback={handleDoctorSubmitFeedback}
-        isAlarmActive={isBuzzActive}
-        onSilenceAlarm={() => {
-          clinicalBuzzer.provideAttention();
-          setIsBuzzActive(false);
-        }}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Bell, SlidersHorizontal, Sparkles, LogOut, UserCheck, AlertTriangle, Volume2, VolumeX, Stethoscope, Clock } from 'lucide-react';
+import { Search, Bell, SlidersHorizontal, Sparkles, LogOut, UserCheck } from 'lucide-react';
 import { NavPage } from './Sidebar';
-import { UserSession, DoctorShiftSession } from '@/types';
+import { UserSession } from '@/types';
 
 interface TopNavProps {
   currentPage: NavPage;
@@ -13,11 +13,6 @@ interface TopNavProps {
   onNavigateToShowcase: () => void;
   currentUser?: UserSession | null;
   onLogout?: () => void;
-  onInjectP0?: () => void;
-  isMuted?: boolean;
-  onToggleMute?: () => void;
-  currentShift?: DoctorShiftSession;
-  onOpenShiftModal?: () => void;
 }
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -30,52 +25,47 @@ export const TopNav: React.FC<TopNavProps> = ({
   onNavigateToShowcase,
   currentUser,
   onLogout,
-  onInjectP0,
-  isMuted = false,
-  onToggleMute,
-  currentShift,
-  onOpenShiftModal,
 }) => {
   const pageTitles: Record<NavPage, { title: string; subtitle: string }> = {
     overview: {
-      title: 'Clinical Command Center',
-      subtitle: 'Spatial tele-surveillance, PINN-ODE trajectory predictions & deterministic triage',
+      title: 'HealthGuard',
+      subtitle: '',
     },
     showcase: {
-      title: 'Showcase Experience',
-      subtitle: '7-Act clinical decompensation, zero-queue triage, PINN digital twin & security defense',
+      title: 'Showcase Demo',
+      subtitle: '',
     },
     patients: {
-      title: 'Individual Patient Tele-Surveillance',
-      subtitle: 'Detailed physiological vitals, baseline delta & 4-vital component scoring',
+      title: 'Patient Monitoring',
+      subtitle: '',
     },
     clinical: {
-      title: 'Clinical Intelligence Engine',
-      subtitle: 'Context-adaptive clinical experts & deterministic decision pipeline',
+      title: 'Clinical Intelligence',
+      subtitle: '',
     },
     'digital-twin': {
       title: 'Physiological Digital Twin',
-      subtitle: 'Hybrid physics-informed neural ODE telemetry forecasting & 95% confidence corridors',
+      subtitle: '',
     },
     security: {
-      title: 'Zero-Trust Clinical Security Operations',
-      subtitle: 'Edge HMAC verification, nonce replay defense & signed telemetry payloads',
+      title: 'Security Operations',
+      subtitle: '',
     },
     fhir: {
-      title: 'HL7 FHIR R4 Interoperability & Synthea Clinical Reports',
-      subtitle: 'Standardized US Core resources, structured diagnostic reports & full JSON export',
+      title: 'FHIR Records',
+      subtitle: '',
     },
     recovery: {
-      title: 'Post-Discharge Recovery Plans',
-      subtitle: 'Milestone adherence, patient-reported symptoms & nurse care-protocol checklist',
+      title: 'Recovery Plans',
+      subtitle: '',
     },
     performance: {
-      title: 'System Architecture & Telemetry Throughput',
-      subtitle: 'Ingestion pipeline latency (p50/p95/p99), worker queue health & Redis Streams',
+      title: 'System Performance',
+      subtitle: '',
     },
   };
 
-  const currentMeta = pageTitles[currentPage] || { title: 'AvoFlare', subtitle: '' };
+  const currentMeta = pageTitles[currentPage] || { title: 'HealthGuard', subtitle: '' };
 
   const [currentTime, setCurrentTime] = useState<string>('');
 
@@ -85,7 +75,7 @@ export const TopNav: React.FC<TopNavProps> = ({
       const hours = String(now.getHours()).padStart(2, '0');
       const minutes = String(now.getMinutes()).padStart(2, '0');
       const seconds = String(now.getSeconds()).padStart(2, '0');
-      setCurrentTime(`${hours}:${minutes}:${seconds} UTC+5:30`);
+      setCurrentTime(`${hours}:${minutes}:${seconds}`);
     };
     updateTime();
     const timer = setInterval(updateTime, 1000);
@@ -93,105 +83,57 @@ export const TopNav: React.FC<TopNavProps> = ({
   }, []);
 
   return (
-    <header className="h-16 border-b border-[#E7ECE6]/80 backdrop-blur-2xl bg-white/80 sticky top-0 z-20 px-6 flex items-center justify-between gap-4 shadow-[0_4px_20px_-2px_rgba(25,59,50,0.03)]">
-      {/* Title & subtitle */}
-      <div className="flex-1 min-w-0">
-        <h1 className="text-base font-black text-[#193B32] truncate flex items-center gap-2">
+    <header className="h-14 border-b border-[#E7ECE6] bg-white sticky top-0 z-20 px-5 flex items-center justify-between gap-4">
+      {/* Title */}
+      <div className="flex items-center gap-3 min-w-0">
+        <h1 className="text-sm font-bold text-[#193B32] truncate">
           {currentMeta.title}
-          <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#16866A]/10 text-[#16866A] border border-[#16866A]/20">
-            LIVE STREAM
-          </span>
         </h1>
-        <p className="text-xs text-[#697B73] truncate hidden sm:block">
-          {currentMeta.subtitle}
-        </p>
       </div>
 
       {/* Right toolbar controls */}
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2">
         {/* Quick Showcase Demonstration Pill */}
         {currentPage !== 'showcase' && currentUser?.role === 'senior_doctor' && (
           <button
             onClick={onNavigateToShowcase}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16866A]/10 text-[#16866A] hover:bg-[#16866A] hover:text-white border border-[#16866A]/30 text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-98"
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#16866A]/10 text-[#16866A] hover:bg-[#16866A] hover:text-white border border-[#16866A]/30 text-[11px] font-semibold transition-all cursor-pointer shadow-xs active:scale-98"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Launch Showcase</span>
+            <Sparkles className="w-3 h-3" />
+            <span>Showcase</span>
           </button>
         )}
 
         {/* Search bar */}
-        <div className="relative w-48 hidden md:block">
-          <Search className="w-3.5 h-3.5 text-[#697B73] absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="relative w-40 hidden md:block">
+          <Search className="w-3 h-3 text-[#697B73] absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Search patient ID..."
+            placeholder="Search patient..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white/70 backdrop-blur-md border border-[#E7ECE6]/80 focus:outline-none focus:border-[#16866A] transition-colors text-[#193B32] placeholder-[#697B73]"
+            className="w-full pl-7 pr-2.5 py-1 text-xs rounded-lg bg-[#F7F8F3] border border-[#E7ECE6] focus:outline-none focus:border-[#16866A] transition-colors text-[#193B32] placeholder-[#697B73]"
           />
         </div>
 
         {/* Current Time Display */}
-        <div className="text-[11px] font-mono font-semibold text-[#697B73] px-2.5 py-1 rounded-xl bg-white/70 backdrop-blur-md border border-[#E7ECE6]/80 hidden lg:block min-w-[125px] text-center shadow-xs">
-          {currentTime || '18:00:00 UTC'}
+        <div className="text-[11px] font-mono text-[#697B73] px-2 py-1 rounded-lg bg-[#F7F8F3] border border-[#E7ECE6] hidden lg:block">
+          {currentTime || '18:00:00'}
         </div>
-
-        {/* Buzzer Sound Mute/Unmute Toggle */}
-        {onToggleMute && (
-          <button
-            onClick={onToggleMute}
-            className={`p-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer border ${
-              isMuted 
-                ? 'bg-[#F7F8F3] text-[#697B73] border-[#E7ECE6]' 
-                : 'bg-[#16866A]/10 text-[#16866A] border-[#16866A]/30'
-            }`}
-            title={isMuted ? 'Alert buzzer muted — Click to unmute' : 'Alert buzzer active — Click to mute'}
-          >
-            {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-        )}
 
         {/* Notification Bell */}
         <button
           onClick={onTriggerAlertView}
-          className="relative p-2 rounded-xl text-[#697B73] hover:text-[#193B32] hover:bg-[#F7F8F3] transition-colors cursor-pointer border border-[#E7ECE6]"
+          className="relative p-1.5 rounded-lg text-[#697B73] hover:text-[#193B32] hover:bg-[#F7F8F3] transition-colors cursor-pointer border border-[#E7ECE6]"
           title="Clinical Priority Alerts"
         >
-          <Bell className="w-4 h-4" />
+          <Bell className="w-3.5 h-3.5" />
           {unreadAlertCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#E45D58] text-white rounded-full text-[9px] font-bold flex items-center justify-center">
+            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-[#E45D58] text-white rounded-full text-[8px] font-bold flex items-center justify-center">
               {unreadAlertCount}
             </span>
           )}
         </button>
-
-        {/* Doctor Shift Session & Feedback Button */}
-        {onOpenShiftModal && (
-          <button
-            onClick={onOpenShiftModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAFBF8] border border-[#E7ECE6] hover:border-[#16866A] text-xs font-bold text-[#193B32] transition-all cursor-pointer shadow-xs active:scale-98"
-            title="Open Shift Session & Provide Clinical Feedback"
-          >
-            <Stethoscope className="w-3.5 h-3.5 text-[#16866A]" />
-            <span className="hidden sm:inline">Doctor Shift</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#16866A]/10 text-[#16866A]">
-              Active
-            </span>
-          </button>
-        )}
-
-        {/* 1-Click Inject P0 Critical Deterioration */}
-        {onInjectP0 && (
-          <button
-            onClick={onInjectP0}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E45D58] text-white hover:bg-[#c94540] text-xs font-bold shadow-xs transition-all active:scale-98 cursor-pointer"
-            title="Inject acute physiological decompensation on HG-001 (triggers P0 Urgent alert & buzzer)"
-          >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            <span>Inject P0 Urgent</span>
-          </button>
-        )}
 
         {/* Global Demo Controls Button */}
         <button

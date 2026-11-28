@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import React, { useState } from 'react';
 import { ArchitectureNav } from '@/components/layout/ArchitectureNav';
 import { PatientPortalView } from '@/components/patient/PatientPortalView';
@@ -19,7 +21,7 @@ const INITIAL_CHECKINS: DailyCheckin[] = [
   {
     id: "CHK-1001",
     patientId: "HG-001",
-    timestamp: new Date(Date.now() - 3600000 * 3).toISOString(),
+    timestamp: "2026-11-28T07:00:00.000Z",
     timeFormatted: "08:30 AM",
     date: "Today",
     feeling: "good",

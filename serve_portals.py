@@ -53,11 +53,11 @@ def run_server(port, target_page, name):
 
 if __name__ == "__main__":
     print("=" * 72)
-    print("  HEALTHGUARD PS-03: MULTI-PORT ZERO-CRASH ISOLATION ARCHITECTURE")
+    print("  HEALTHGUARD: MULTI-PORT ZERO-CRASH ISOLATION ARCHITECTURE")
     print("=" * 72)
-    print("  1. Port 3000: Clinical Command Hub      -> http://localhost:3000")
-    print("  2. Port 3001: Patient Spatial Portal     -> http://localhost:3001")
-    print("  3. Port 3002: Chaos Monkey Hacker GUI   -> http://localhost:3002")
+    print("  1. Port 3000: Clinician Hub       -> http://localhost:3000")
+    print("  2. Port 3001: Patient Portal      -> http://localhost:3001")
+    print("  3. Port 3002: Chaos Console       -> http://localhost:3002")
     print("=" * 72)
 
     # Launch background continuous 10-patient dataset stream from kumaracharm/data
@@ -75,9 +75,9 @@ if __name__ == "__main__":
     stream_thread.start()
 
     portals = [
-        (3000, "healthguard_app.html", "Clinical Command Center"),
-        (3001, "patient_checkin.html",  "Patient Spatial Portal"),
-        (3002, "chaos_monkey.html",     "Chaos Monkey Cyber Console"),
+        (3000, "healthguard_app.html", "Clinician Hub"),
+        (3001, "patient_checkin.html",  "Patient Portal"),
+        (3002, "chaos_monkey.html",     "Chaos Console"),
     ]
 
     threads = []

@@ -10,53 +10,52 @@
 <body class="bg-[#F8FAFC] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
 
   <!-- TOP ARCHITECTURE NAVIGATION BAR -->
-  <div class="bg-[#020617] text-white px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 text-xs shadow-md">
+  <div class="bg-[#020617] text-white px-4 py-2 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 text-xs shadow-md">
     <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
-      <span class="font-extrabold tracking-tight text-white uppercase text-[11px]">PS-03 Tri-Tier Architecture</span>
-      <span class="hidden sm:inline text-slate-400 text-[10px]">| Webpage 3 of 3: Chaos Monkey Hacker GUI</span>
+      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+      <span class="font-bold tracking-tight text-white uppercase text-[11px]">HEALTHGUARD</span>
     </div>
-    <div class="flex items-center gap-2">
-      <a href="healthguard_app.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
-        <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>1. Clinical Hub</span>
+    <div class="flex items-center gap-1.5">
+      <a href="healthguard_app.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 text-xs transition-all">
+        <i data-lucide="stethoscope" class="w-3 h-3 text-emerald-400"></i>
+        <span>1. Clinician Hub</span>
       </a>
-      <a href="patient_checkin.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
-        <i data-lucide="user-check" class="w-3.5 h-3.5 text-cyan-400"></i>
-        <span>2. Patient Check-in</span>
+      <a href="patient_checkin.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 text-xs transition-all">
+        <i data-lucide="user-check" class="w-3 h-3 text-cyan-400"></i>
+        <span>2. Patient Portal</span>
       </a>
-      <a href="chaos_monkey.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-500 text-rose-300 bg-rose-950/60 font-bold shadow-xs">
-        <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i>
-        <span>3. Chaos Monkey GUI</span>
+      <a href="chaos_monkey.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-rose-500 text-rose-300 bg-rose-950/60 font-bold text-xs shadow-xs">
+        <i data-lucide="shield-alert" class="w-3 h-3 text-rose-400"></i>
+        <span>3. Chaos Console</span>
       </a>
     </div>
   </div>
 
-  <!-- VIBRANT HEADER (Light theme with vibrant colored accents) -->
-  <header class="bg-white border-b border-slate-200 px-6 py-4 sticky top-10 z-40 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-    <div class="flex items-center gap-3.5">
-      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-rose-200 shrink-0">
-        <i data-lucide="zap" class="w-6 h-6 stroke-[2.5]"></i>
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 px-6 py-3.5 sticky top-10 z-40 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center text-white shadow-sm shrink-0">
+        <i data-lucide="zap" class="w-5 h-5 stroke-[2]"></i>
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <h1 class="text-lg font-black text-slate-900 tracking-tight">
-            CHAOS MONKEY CYBER HACKER CONSOLE
+          <h1 class="text-base font-bold text-slate-900 tracking-tight">
+            Security & Chaos Audit Console
           </h1>
-          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold border border-rose-200 uppercase">
-            ADVERSARIAL WEAPONRY
+          <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[9px] font-bold border border-rose-200 uppercase">
+            SIMULATOR
           </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">
-          Live Edge Attack Generator • Cryptographic Tampering • Zero-Trust Edge Verification
+          Adversarial Edge Attack Simulator • Cryptographic Integrity & Zero-Trust Validation
         </p>
       </div>
     </div>
 
-    <div class="flex items-center gap-2.5">
-      <button onclick="fireStressTest()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white hover:from-rose-600 hover:to-amber-600 text-xs font-bold shadow-md shadow-rose-200 transition-all cursor-pointer">
-        <i data-lucide="play" class="w-3.5 h-3.5"></i>
-        <span>Fire Full Attack Wave</span>
+    <div class="flex items-center gap-2">
+      <button onclick="fireStressTest()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-500 to-amber-500 text-white hover:from-rose-600 hover:to-amber-600 text-xs font-semibold shadow-xs transition-all cursor-pointer">
+        <i data-lucide="play" class="w-3 h-3"></i>
+        <span>Fire Attack Wave</span>
       </button>
       <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5">
         <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>

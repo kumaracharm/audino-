@@ -303,7 +303,7 @@ export const PatientPortalView: React.FC<PatientPortalViewProps> = ({
               </span>
             </div>
             <div className="text-[11px] text-[#64748b]">
-              ID: <span className="font-mono font-semibold">{patient.id}</span> • Post-Discharge Remote Tele-Recovery
+              ID: <span className="font-mono font-semibold">{patient.id}</span> • Ward A Tele-Recovery
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ export const PatientPortalView: React.FC<PatientPortalViewProps> = ({
           <Activity className="w-4 h-4" />
           <span>Daily Health Check-in</span>
           {!checkinCompleteToday && (
-            <span className="w-2 h-2 rounded-full bg-[#ef4444]" />
+            <span className="w-2 h-2 rounded-full bg-[#ef4444] animate-ping" />
           )}
         </button>
 
@@ -501,7 +501,7 @@ export const PatientPortalView: React.FC<PatientPortalViewProps> = ({
                           onClick={toggleListening}
                           className={`w-10 h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                             isListening
-                              ? 'bg-[#ef4444] text-white shadow-md'
+                              ? 'bg-[#ef4444] text-white animate-pulse shadow-md'
                               : 'bg-[#0284c7] text-white hover:bg-[#0369a1]'
                           }`}
                           title="Speak answer hands-free"
@@ -717,7 +717,7 @@ export const PatientPortalView: React.FC<PatientPortalViewProps> = ({
                 <div>
                   <h3 className="text-sm font-bold text-[#0f172a] flex items-center gap-2">
                     <span>Continuous Physiological Wave & Collected Check-in Points</span>
-                    <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+                    <span className="w-2 h-2 rounded-full bg-[#10b981] animate-ping" />
                   </h3>
                   <p className="text-xs text-[#64748b] mt-0.5">
                     Patient daily check-in symptom markers plotted directly along the continuous telemetry timeline.

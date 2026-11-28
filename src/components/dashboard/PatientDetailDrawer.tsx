@@ -15,8 +15,7 @@ import {
   Clock,
   Layers,
   Sparkles,
-  Download,
-  Stethoscope
+  Download
 } from 'lucide-react';
 import { Patient, Priority } from '@/types';
 import { calculateScore } from '@/lib/scoring';
@@ -32,7 +31,6 @@ interface PatientDetailDrawerProps {
   onSimulateNewObservation: () => void;
   onSimulateDeterioration: () => void;
   isMounted: boolean;
-  onOpenDoctorFeedback?: (patientId: string) => void;
 }
 
 export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
@@ -43,7 +41,6 @@ export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
   onSimulateNewObservation,
   onSimulateDeterioration,
   isMounted,
-  onOpenDoctorFeedback,
 }) => {
   if (!isOpen || !patient) return null;
 
@@ -69,7 +66,7 @@ export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
       case 'P0':
         return (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E45D58] text-white shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
             P0 Urgent Triage
           </span>
         );
@@ -101,13 +98,13 @@ export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/35 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-black/40 backdrop-blur-xs flex justify-end animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-xl backdrop-blur-2xl bg-white/90 h-full shadow-2xl flex flex-col justify-between border-l border-white/80 animate-in slide-in-from-right duration-250 select-text"
+        className="w-full max-w-xl bg-white h-full shadow-2xl flex flex-col justify-between border-l border-[#E7ECE6] animate-in slide-in-from-right duration-250 select-text"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Minecraft Avatar */}
-        <div className="p-6 border-b border-[#E7ECE6]/80 bg-white/70 backdrop-blur-md flex items-center justify-between">
+        <div className="p-5 border-b border-[#E7ECE6] bg-[#FAFBF8] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <MinecraftAvatar patientId={patient.id} size={48} />
             <div>
@@ -115,7 +112,7 @@ export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
                 <h3 className="text-base font-extrabold text-[#193B32]">{patient.id}</h3>
                 {renderBadge(patient.priority)}
               </div>
-              <p className="text-xs text-[#697B73] mt-0.5">
+              <p className="text-xs text-[#697B73] mt-0.5" suppressHydrationWarning>
                 Age {patient.age}y • Recovery: <strong className="text-[#193B32]">{patient.recoveryStage}</strong> • Synced: {formatTimeSafe(patient.lastObservation)}
               </p>
             </div>
@@ -217,39 +214,23 @@ export const PatientDetailDrawer: React.FC<PatientDetailDrawerProps> = ({
         </div>
 
         {/* Drawer Action Footer */}
-        <div className="p-5 border-t border-[#E7ECE6] bg-[#FAFBF8] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <a
-              href={`/api/patients/${patient.id}/fhir-export`}
-              download={`fhir-bundle-${patient.id}.json`}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-blue-700 border border-blue-200 hover:bg-blue-50 transition-all cursor-pointer"
-              title="Download authorized FHIR bundle"
-            >
-              <Download className="w-3.5 h-3.5 text-blue-600" />
-              <span>FHIR R4</span>
-            </a>
-
-            {onOpenDoctorFeedback && (
-              <button
-                onClick={() => {
-                  onOpenDoctorFeedback(patient.id);
-                  onClose();
-                }}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#16866A]/10 text-[#16866A] border border-[#16866A]/30 hover:bg-[#16866A] hover:text-white transition-all cursor-pointer"
-                title="Enter physician impression & action directives"
-              >
-                <Stethoscope className="w-3.5 h-3.5" />
-                <span>Provide Shift Feedback</span>
-              </button>
-            )}
-          </div>
+        <div className="p-5 border-t border-[#E7ECE6] bg-[#FAFBF8] flex items-center justify-between gap-3">
+          <a
+            href={`/api/patients/${patient.id}/fhir-export`}
+            download={`fhir-bundle-${patient.id}.json`}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-blue-700 border border-blue-200 hover:bg-blue-50 transition-all cursor-pointer"
+            title="Download authorized FHIR bundle"
+          >
+            <Download className="w-3.5 h-3.5 text-blue-600" />
+            <span>FHIR R4</span>
+          </a>
 
           <button
             onClick={() => {
               onNavigateToFullDetail(patient.id);
               onClose();
             }}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#16866A] text-white hover:bg-[#126b55] text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-98"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#16866A] text-white hover:bg-[#126b55] text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-98"
           >
             <span>Open Dedicated Patient Workspace</span>
             <ChevronRight className="w-4 h-4" />

@@ -15,25 +15,24 @@
 </head>
 <body class="bg-[#F0F4F8] text-[#0f172a] min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- TOP ARCHITECTURE NAVIGATION BAR (Connecting all 3 webpages) -->
-  <div class="bg-[#0f172a] text-white px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 text-xs shadow-md">
+  <!-- TOP ARCHITECTURE NAVIGATION BAR -->
+  <div class="bg-[#0f172a] text-white px-4 py-2 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 text-xs shadow-md">
     <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-      <span class="font-extrabold tracking-tight text-white uppercase text-[11px]">PS-03 Tri-Tier Architecture</span>
-      <span class="hidden sm:inline text-slate-400 text-[10px]">| Webpage 2 of 3: Patient Spatial Portal</span>
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span class="font-bold tracking-tight text-white uppercase text-[11px]">HEALTHGUARD</span>
     </div>
-    <div class="flex items-center gap-2">
-      <a href="healthguard_app.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
-        <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span>1. Clinical Hub</span>
+    <div class="flex items-center gap-1.5">
+      <a href="healthguard_app.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 text-xs transition-all">
+        <i data-lucide="stethoscope" class="w-3 h-3 text-emerald-400"></i>
+        <span>1. Clinician Hub</span>
       </a>
-      <a href="patient_checkin.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-cyan-400 text-cyan-300 bg-cyan-950/60 font-bold shadow-xs">
-        <i data-lucide="user-check" class="w-3.5 h-3.5 text-cyan-400"></i>
-        <span>2. Patient Check-in</span>
+      <a href="patient_checkin.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-cyan-400 text-cyan-300 bg-cyan-950/60 font-bold text-xs shadow-xs">
+        <i data-lucide="user-check" class="w-3 h-3 text-cyan-400"></i>
+        <span>2. Patient Portal</span>
       </a>
-      <a href="chaos_monkey.html" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
-        <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-400"></i>
-        <span>3. Chaos Monkey GUI</span>
+      <a href="chaos_monkey.html" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/80 text-slate-300 hover:text-white hover:bg-slate-800 text-xs transition-all">
+        <i data-lucide="shield-alert" class="w-3 h-3 text-rose-400"></i>
+        <span>3. Chaos Console</span>
       </a>
     </div>
   </div>
@@ -67,7 +66,7 @@
           </span>
         </div>
         <p class="text-xs text-slate-500">
-          ID: <strong class="text-slate-800 font-mono">HG-001</strong> • Post-Discharge Remote Tele-Recovery • Assigned: Sarah Jenkins, RN
+          ID: <strong class="text-slate-800 font-mono">HG-001</strong> • Ward A CHF Tele-Recovery • Assigned: Sarah Jenkins, RN
         </p>
       </div>
     </div>
@@ -178,10 +177,7 @@
           </div>
           <div>
             <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              Continuous Telemetry Wave Stream & Correlated Check-in Checkpoints
-              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                LIVE 10 Hz
-              </span>
+              Continuous Telemetry Wave Stream & Checkpoints
             </h3>
             <p class="text-xs text-slate-500">
               Heart Rate and Oxygen Saturation (SpO₂) continuous waveform with your daily check-in responses collected directly along the wave
@@ -567,7 +563,7 @@
     }
 
     function callNurse() {
-      alert("EMERGENCY NURSE CALL DISPATCHED:\n\nConnecting to Post-Discharge Tele-Surveillance Response Center...\nNurse Sarah Jenkins, RN notified with current patient location and telemetry stream.");
+      alert("EMERGENCY NURSE CALL DISPATCHED:\n\nCalling Ward A Clinical Station...\nNurse Sarah Jenkins, RN notified with current patient location and telemetry wave.");
     }
 
     // CANVAS CONTINUOUS WAVEFORM ANIMATION

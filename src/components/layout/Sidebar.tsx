@@ -9,7 +9,6 @@ import {
   Gauge, 
   SlidersHorizontal,
   Sparkles,
-  Database
 } from 'lucide-react';
 import { UserSession, UserRole } from '@/types';
 
@@ -33,12 +32,13 @@ interface SidebarProps {
   currentUser?: UserSession | null;
 }
 
+// FHIR technical tab removed from clinical workspace — FHIR export preserved as a key action directly on the patient dashboard
 const ROLE_PERMITTED_PAGES: Record<UserRole, NavPage[]> = {
   patient: [],
   pheon: ['overview', 'patients'],
-  nurse: ['overview', 'patients', 'clinical', 'recovery', 'security'],
-  doctor: ['overview', 'showcase', 'patients', 'clinical', 'digital-twin', 'security', 'fhir', 'recovery', 'performance'],
-  senior_doctor: ['overview', 'showcase', 'patients', 'clinical', 'digital-twin', 'security', 'fhir', 'recovery', 'performance'],
+  nurse: ['overview', 'patients', 'clinical', 'recovery'],
+  doctor: ['overview', 'patients', 'clinical', 'digital-twin', 'recovery'],
+  senior_doctor: ['overview', 'showcase', 'patients', 'clinical', 'digital-twin', 'security', 'recovery', 'performance'],
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -56,7 +56,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     { id: 'clinical', label: 'Clinical Intelligence', icon: BrainCircuit },
     { id: 'digital-twin', label: 'Digital Twin', icon: GitFork },
     { id: 'security', label: 'Security Operations', icon: ShieldAlert, badge: 'HMAC' },
-    { id: 'fhir', label: 'FHIR Records', icon: Database, badge: 'R4' },
     { id: 'recovery', label: 'Recovery Plans', icon: HeartPulse },
     { id: 'performance', label: 'System Performance', icon: Gauge },
   ];
@@ -81,24 +80,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
   };
 
   return (
-    <aside className="w-64 backdrop-blur-2xl bg-white/85 border-r border-[#E7ECE6]/80 flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30 select-none shadow-[2px_0_24px_-4px_rgba(25,59,50,0.04)]">
-      {/* Brand Header: Logo only as visual recognition */}
+    <aside className="w-64 bg-white border-r border-[#E7ECE6] flex flex-col justify-between shrink-0 h-screen sticky top-0 z-30 select-none">
+      {/* Brand Header */}
       <div>
-        <div className="p-4 border-b border-[#E7ECE6]/80 flex items-center justify-center">
-          <div className="w-full py-2 px-3 rounded-2xl bg-white/95 backdrop-blur-md border border-white/90 shadow-xs flex items-center justify-center">
-            <img 
-              src="/avoflare_logo.jpg" 
-              alt="Logo" 
-              className="h-9 w-auto max-w-full object-contain" 
-            />
+        <div className="p-5 border-b border-[#E7ECE6] flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#16866A] to-[#3AA99B] flex items-center justify-center text-white shadow-sm shrink-0">
+            <Activity className="w-5 h-5 stroke-[2.5]" />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-extrabold text-base tracking-tight text-[#193B32]">HEALTHGUARD</span>
+            </div>
+            <p className="text-[11px] font-medium text-[#697B73] leading-none mt-1 truncate">
+              Intelligent Tele-Surveillance
+            </p>
           </div>
         </div>
 
         {/* Current Clinician Identity Card */}
         {currentUser && (
-          <div className="px-3.5 py-2.5 mx-3 my-2.5 rounded-xl bg-white/60 backdrop-blur-md border border-[#E7ECE6]/70 shadow-xs space-y-1">
+          <div className="px-4 py-3 mx-3 my-2 rounded-xl bg-[#F7F8F3] border border-[#E7ECE6] space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] uppercase font-bold text-[#697B73] tracking-wider">Active Clinician</span>
+              <span className="text-[10px] uppercase font-bold text-[#697B73]">Logged In Role</span>
               {renderRoleBadge()}
             </div>
             <p className="text-xs font-bold text-[#193B32] truncate">{currentUser.name}</p>
@@ -151,34 +154,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Bottom Footer Section */}
-      <div className="p-3 border-t border-[#E7ECE6] space-y-2.5 bg-[#FAFBF8]">
+      <div className="p-2.5 border-t border-[#E7ECE6] space-y-2 bg-[#FAFBF8]">
         {/* Demo Controls Launcher button */}
         <button
           onClick={onOpenDemoControls}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-[#16866A]/10 text-[#16866A] hover:bg-[#16866A]/20 border border-[#16866A]/20 transition-all cursor-pointer shadow-xs active:scale-98"
+          className="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-[#16866A]/10 text-[#16866A] hover:bg-[#16866A]/20 border border-[#16866A]/20 transition-all cursor-pointer shadow-xs active:scale-98"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5" />
-          <span>Demo Controls Panel</span>
-          {simulationActive && (
-            <span className="w-2 h-2 rounded-full bg-[#16866A]" />
-          )}
+          <SlidersHorizontal className="w-3 h-3" />
+          <span>Demo Controls</span>
         </button>
 
-        {/* Live Simulation Status */}
-        <div className="p-2.5 rounded-xl bg-white border border-[#E7ECE6] text-[11px] space-y-1.5">
+        {/* Status Indicator */}
+        <div className="p-2 rounded-lg bg-white border border-[#E7ECE6] text-[10px] space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[#697B73] font-medium flex items-center gap-1.5">
-              <span className={`w-2 h-2 rounded-full ${simulationActive ? 'bg-[#16866A]' : 'bg-gray-400'}`} />
-              Telemetry Ingestion
-            </span>
-            <span className="font-mono font-bold text-[#193B32]">
-              {simulationActive ? '10 Hz' : 'PAUSED'}
-            </span>
+            <span className="text-[#697B73]">Ingestion Rate</span>
+            <span className="font-mono font-bold text-[#193B32]">10 Hz</span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-[#697B73] font-medium">Active Critical P0</span>
-            <span className={`font-mono font-bold px-1.5 py-0.2 rounded ${
+            <span className="text-[#697B73]">Critical P0 Alerts</span>
+            <span className={`font-mono font-bold px-1.5 rounded text-[10px] ${
               urgentAlertCount > 0 ? 'bg-[#E45D58] text-white' : 'text-[#16866A]'
             }`}>
               {urgentAlertCount}
@@ -186,8 +181,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
 
-        <div className="text-[10px] text-center text-[#697B73] font-mono">
-          <span>PS-03 HealthGuard Core v2.4</span>
+        <div className="text-[9px] text-center text-[#697B73] font-mono">
+          <span>HealthGuard Core v2.4</span>
         </div>
       </div>
     </aside>

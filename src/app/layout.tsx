@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./tailwind-built.css";
 
 export const metadata: Metadata = {
-  title: "HEALTHGUARD | Clinical Monitoring Command Center",
-  description: "Personalized Post-Discharge Deterioration Monitoring",
+  title: "HEALTHGUARD",
+  description: "Post-Discharge Deterioration Monitoring",
 };
 
 export default function RootLayout({

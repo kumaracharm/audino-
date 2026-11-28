@@ -1,7 +1,8 @@
 import { Patient } from '@/types';
 
-// Epoch baseline
-const FIXED_BASE_TIME = Date.now();
+// Fixed deterministic baseline epoch for SSR consistency across client and server
+const FIXED_BASE_TIME = 1764320400000;
+const FIXED_BASE_ISO = new Date(FIXED_BASE_TIME).toISOString();
 
 function generateInitialHistory(base: { heartRate: number; respiratoryRate: number; spo2: number; temperature: number }, count: number = 20) {
   return Array.from({ length: count }, (_, i) => {
@@ -31,16 +32,16 @@ export const PATIENTS: Patient[] = [
     conditions: ['COVID-19 Acute Respiratory Failure', 'Viral Sepsis', 'Essential Hypertension', 'Obesity'],
     dischargeContext: 'Discharged following severe COVID-19 pneumonia with acute respiratory distress and sepsis',
     recoveryBaseline: 'HR 72, RR 16, SpO₂ 97%, Temp 36.8°C',
-    monitoringNotes: 'Active P0 critical decompensation. Partial NEWS2 score 9/12 with severe tachypnea and desaturation.',
+    monitoringNotes: 'Continuous PhysioNet stream active. Immediate P0 escalation upon SpO₂ desaturation < 90%.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
-      heartRate: 128,
-      respiratoryRate: 26,
-      spo2: 90,
-      temperature: 38.6,
+      timestamp: FIXED_BASE_ISO,
+      heartRate: 72,
+      respiratoryRate: 17,
+      spo2: 97,
+      temperature: 36.8,
     },
-    vitalHistory: generateInitialHistory({ heartRate: 128, respiratoryRate: 26, spo2: 90, temperature: 38.6 }),
-    lastObservation: new Date().toISOString(),
+    vitalHistory: generateInitialHistory({ heartRate: 72, respiratoryRate: 17, spo2: 97, temperature: 36.8 }),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-002',
@@ -53,14 +54,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 73, RR 17, SpO₂ 91%, Temp 36.7°C',
     monitoringNotes: 'COPD oxygen retention risk. Target SpO₂ band 88-92%; alert on hyperoxia > 95% or hypoxia < 88%.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 73,
       respiratoryRate: 17,
       spo2: 91,
       temperature: 36.7,
     },
     vitalHistory: generateInitialHistory({ heartRate: 73, respiratoryRate: 17, spo2: 91, temperature: 36.7 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-003',
@@ -73,14 +74,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 70, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'Gradual multi-vital drift scenario active. Watch for tachycardia and fluid retention SpO₂ drop.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 114,
       respiratoryRate: 24,
       spo2: 92,
       temperature: 37.4,
     },
     vitalHistory: generateInitialHistory({ heartRate: 114, respiratoryRate: 24, spo2: 92, temperature: 37.4 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-004',
@@ -93,14 +94,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 72, RR 16, SpO₂ 97%, Temp 36.9°C',
     monitoringNotes: 'Transient motion artifact filter active. Replay algorithm differentiates true arrhythmia from sensor jitter.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 73,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.9,
     },
     vitalHistory: generateInitialHistory({ heartRate: 73, respiratoryRate: 16, spo2: 97, temperature: 36.9 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-005',
@@ -113,14 +114,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 73, RR 17, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'Simulated probe-removal detector active. Prevents false alarms when optical sensor loses skin contact.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 73,
       respiratoryRate: 17,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 73, respiratoryRate: 17, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-006',
@@ -133,14 +134,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 70, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'High risk of acute nocturnal bronchospasm. Continuous respiratory rate and SpO₂ streaming active.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 71,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 71, respiratoryRate: 16, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-007',
@@ -153,14 +154,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 73, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'Surveillance for deep surgical space infection. Real-time temperature trend tracking active.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 73,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 73, respiratoryRate: 16, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-008',
@@ -173,14 +174,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 71, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'Stable postoperative trajectory. Background wearable logging with zero active alerts.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 71,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 71, respiratoryRate: 16, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-009',
@@ -193,14 +194,14 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 73, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'High-acuity post-infarct monitoring. Smartwatch PPG pulse irregularity and tachycardia triggers enabled.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 73,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 73, respiratoryRate: 16, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
   {
     id: 'HG-010',
@@ -213,13 +214,13 @@ export const PATIENTS: Patient[] = [
     recoveryBaseline: 'HR 72, RR 16, SpO₂ 97%, Temp 36.8°C',
     monitoringNotes: 'Continuous benchmark stream active comparing physiological changes against synthetic sensor noise.',
     currentVitals: {
-      timestamp: new Date().toISOString(),
+      timestamp: FIXED_BASE_ISO,
       heartRate: 72,
       respiratoryRate: 16,
       spo2: 97,
       temperature: 36.8,
     },
     vitalHistory: generateInitialHistory({ heartRate: 72, respiratoryRate: 16, spo2: 97, temperature: 36.8 }),
-    lastObservation: new Date().toISOString(),
+    lastObservation: FIXED_BASE_ISO,
   },
 ];

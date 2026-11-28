@@ -608,45 +608,41 @@ body {
 </head>
 <body>
 
-<!-- TOP ARCHITECTURE NAVIGATION BAR (Connecting all 3 specialized webpages) -->
-<div style="background:#020617;color:#fff;padding:8px 16px;border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;position:sticky;top:0;z-index:9999;font-family:Inter,sans-serif;">
-  <div style="display:flex;align-items:center;gap:8px;">
-    <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#10b981;"></span>
-    <strong style="text-transform:uppercase;font-size:11px;letter-spacing:0.5px;color:#fff;">PS-03 Tri-Tier Architecture</strong>
-    <span style="color:#94a3b8;font-size:11px;">| 3 Dedicated Specialized Webpages</span>
+<!-- TOP ARCHITECTURE NAVIGATION BAR -->
+<div style="background:#020617;color:#fff;padding:6px 14px;border-bottom:1px solid #1e293b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:11px;position:sticky;top:0;z-index:9999;font-family:Inter,sans-serif;">
+  <div style="display:flex;align-items:center;gap:6px;">
+    <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;"></span>
+    <strong style="text-transform:uppercase;font-size:11px;color:#fff;">HEALTHGUARD</strong>
   </div>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <a href="healthguard_app.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#064e3b;color:#a7f3d0;border:1px solid #059669;font-weight:700;text-decoration:none;font-size:11px;">
-      <span>🏥 1. Clinical Command Hub (Current)</span>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <a href="healthguard_app.html" style="display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;background:#064e3b;color:#a7f3d0;border:1px solid #059669;font-weight:600;text-decoration:none;font-size:10px;">
+      <span>🏥 1. Clinician Hub</span>
     </a>
-    <a href="patient_checkin.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#0c4a6e;color:#7dd3fc;border:1px solid #0284c7;font-weight:600;text-decoration:none;font-size:11px;">
-      <span>🧑‍⚕️ 2. Patient Check-in Spatial Webpage →</span>
+    <a href="patient_checkin.html" style="display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;background:#0c4a6e;color:#7dd3fc;border:1px solid #0284c7;font-weight:500;text-decoration:none;font-size:10px;">
+      <span>🧑‍⚕️ 2. Patient Portal</span>
     </a>
-    <a href="chaos_monkey.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#881337;color:#fda4af;border:1px solid #e11d48;font-weight:600;text-decoration:none;font-size:11px;">
-      <span>👾 3. Chaos Monkey Hacker GUI →</span>
+    <a href="chaos_monkey.html" style="display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:6px;background:#881337;color:#fda4af;border:1px solid #e11d48;font-weight:500;text-decoration:none;font-size:10px;">
+      <span>👾 3. Chaos Console</span>
     </a>
   </div>
 </div>
 
-<!-- Role & Voice Header Bar -->
+<!-- Role Header Bar -->
 <header class="role-banner">
   <div class="role-banner-left">
     <div class="logo-badge">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       <span>HEALTHGUARD</span>
     </div>
-    <span style="font-size:12px;color:#64748b;margin-left:8px;">PS-03 Post-Discharge Clinical Intelligence</span>
   </div>
 
   <div class="role-switcher-container">
-    <span style="color:#94a3b8;font-size:11px;margin-right:4px;">DEMO ROLE:</span>
-    <button class="role-btn" data-role="patient" onclick="switchRole('patient_p001')">Patient (Clora P001)</button>
-    <button class="role-btn" data-role="pheon" onclick="switchRole('pheon_marcus')">PHEON (Marcus)</button>
-    <button class="role-btn" data-role="nurse" onclick="switchRole('nurse_sarah')">Nurse (Sarah RN)</button>
-    <button class="role-btn" data-role="doctor" onclick="switchRole('dr_chen')">Doctor (Dr. Chen)</button>
-    <button class="role-btn" data-role="senior_doctor" onclick="switchRole('dr_patel')">Senior Doctor (Dr. Patel)</button>
-    
-    
+    <span style="color:#94a3b8;font-size:10px;margin-right:2px;">ROLE:</span>
+    <button class="role-btn" data-role="patient" onclick="switchRole('patient_p001')">Patient</button>
+    <button class="role-btn" data-role="pheon" onclick="switchRole('pheon_marcus')">PHEON</button>
+    <button class="role-btn" data-role="nurse" onclick="switchRole('nurse_sarah')">Nurse</button>
+    <button class="role-btn" data-role="doctor" onclick="switchRole('dr_chen')">Doctor</button>
+    <button class="role-btn" data-role="senior_doctor" onclick="switchRole('dr_patel')">Senior Doctor</button>
   </div>
 </header>
 
@@ -859,7 +855,7 @@ function navigate(tabId) {
     subtitle.textContent = 'Fast, simple mobile-first morning assessment';
     renderPatientCheckinView(content);
   } else if (tabId === 'patients') {
-    title.textContent = currentRole === 'pheon' ? 'Assigned Remote Patients' : (currentRole === 'doctor' ? 'Clinical Decision Support Workspace' : 'Patient Monitoring Workspace');
+    title.textContent = currentRole === 'pheon' ? 'Assigned Ward Patients' : (currentRole === 'doctor' ? 'Clinical Decision Support Workspace' : 'Patient Monitoring Workspace');
     subtitle.textContent = currentRole === 'pheon' ? 'Operational first-response and escalation triage' : 'Real-time telemetry and deterioration tracking';
     renderPatientsListView(content);
   } else if (tabId === 'digital_twin') {
