@@ -2,6 +2,6 @@
 # This ensures GitHub's language statistics accurately reflect Python and TypeScript/Next.js
 *.html linguist-generated=true
 public/** linguist-vendored=true
-avo web/** linguist-vendored=true
+"avo web/**" linguist-vendored=true
 src/app/tailwind-built.css linguist-generated=true
 data_repo/** linguist-vendored=true
